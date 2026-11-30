@@ -129,7 +129,7 @@
   .force-chart-card { margin: 0; border: 1px solid var(--rule); background: #fff; }
   .force-chart-card img { display: block; width: 100%; height: auto; }
   @media (max-width: 760px) {
-    .pilot-gallery, .lesson-grid, .result-grid, .force-chart-grid, .rabbit-gallery, .study-facts, .results-summary, .results-visual-grid { grid-template-columns: 1fr; }
+    .pilot-gallery, .lesson-grid, .result-grid, .force-chart-grid, .rabbit-gallery, .study-facts, .results-summary, .results-visual-grid, .model-visual-grid { grid-template-columns: 1fr; }
     .pilot-photo img, .rabbit-photo img { height: auto; }
     .download-card { align-items: flex-start; flex-direction: column; }
   }
@@ -148,12 +148,20 @@
   .results-exhibit.table, .results-exhibit.chart { max-width:none; }
   .results-exhibit a, .results-exhibit img { display:block; width:100%; height:auto; }
   .results-exhibit figcaption { padding:12px 16px; border-top:1px solid var(--rule); color:var(--fg-dim); font-size:12.5px; line-height:1.55; background:var(--bg); }
-  .results-summary { display:grid; grid-template-columns:1fr; max-width:520px; margin:24px auto 0; border:1px solid var(--rule); background:var(--rule); }
+  .results-left-column { min-width:0; }
+  .results-summary { display:grid; grid-template-columns:1fr; width:100%; margin:14px 0 0; border:1px solid var(--rule); background:var(--rule); }
   .results-summary article { padding:20px; background:var(--bg); }
   .results-summary .label { font-family:"JetBrains Mono",monospace; font-size:10px; text-transform:uppercase; letter-spacing:.09em; color:var(--fg-mute); }
   .results-summary .value { margin-top:7px; font-family:"Inter Tight",sans-serif; font-weight:700; font-size:23px; color:var(--fg); }
   .results-summary p { margin:7px 0 0; color:var(--fg-dim); font-size:13px; line-height:1.55; }
   .results-caveat { max-width:78ch; margin:22px 0 0; color:var(--fg-dim); font-size:13px; line-height:1.65; }
+  .model-visual-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr); gap:20px; max-width:1120px; margin:28px auto 0; align-items:start; }
+  .model-exhibit { margin:0; border:1px solid var(--rule); background:#fff; min-width:0; }
+  .model-exhibit img { display:block; width:100%; height:auto; }
+  .model-exhibit figcaption { padding:12px 16px; border-top:1px solid var(--rule); color:var(--fg-dim); background:var(--bg); font-size:12.5px; line-height:1.55; }
+  .model-exhibit a { display:block; }
+  .software-callout { max-width:78ch; margin:22px 0 0; padding:16px 19px; border-left:4px solid var(--accent); background:rgba(255,74,28,.045); color:var(--fg-dim); font-size:14px; line-height:1.65; }
+  .software-callout strong { color:var(--fg); }
 </style>
 </head>
 <body>
@@ -396,12 +404,17 @@
   <p class="body">The raw force signal contained experimental noise, so multiple smoothing methods were compared during data cleaning. A Gaussian filter was used to suppress local fluctuations, a low-pass Butterworth filter with a 5 Hz cutoff was used to attenuate higher-frequency noise while preserving the overall force-displacement response, and a moving average was used as an additional check on peak stability. The table compares raw, Gaussian-filtered, and 5 Hz Butterworth peak compression magnitudes, while the consolidated chart presents the Butterworth-filtered curves from all seven rabbit-heart test runs.</p>
 
   <div class="results-visual-grid">
-    <figure class="results-exhibit table">
-      <a href="assets/pediatric-lab/rabbit-results-table.webp" target="_blank" rel="noopener">
-        <img src="assets/pediatric-lab/rabbit-results-table.webp" alt="Left-ventricle rabbit-heart puncture results table listing tissue thickness and peak compression magnitudes for Group 1." />
-      </a>
-      <figcaption><strong>Left-ventricle puncture results.</strong> Group 1 mean and standard deviation are shown beneath the five individual runs. Select the table to enlarge.</figcaption>
-    </figure>
+    <div class="results-left-column">
+      <figure class="results-exhibit table">
+        <a href="assets/pediatric-lab/rabbit-results-table.webp" target="_blank" rel="noopener">
+          <img src="assets/pediatric-lab/rabbit-results-table.webp" alt="Left-ventricle rabbit-heart puncture results table listing tissue thickness and peak compression magnitudes for Group 1." />
+        </a>
+        <figcaption><strong>Left-ventricle puncture results.</strong> Group 1 mean and standard deviation are shown beneath the five individual runs. Select the table to enlarge.</figcaption>
+      </figure>
+      <div class="results-summary">
+        <article><div class="label">Left Ventricle · Group 1 · n = 5</div><div class="value">0.645 ± 0.199 N</div><p>Mean ± standard deviation of the 5 Hz Butterworth peak compression magnitude. Mean tissue thickness: 7.166 mm.</p></article>
+      </div>
+    </div>
   
     <figure class="results-exhibit chart">
       <a href="assets/pediatric-lab/rabbit-force-displacement-chart.webp" target="_blank" rel="noopener">
@@ -410,12 +423,36 @@
       <figcaption><strong>Consolidated force-displacement curves.</strong> Seven rabbit-heart test runs filtered using a 5 Hz Butterworth filter. Select the chart to enlarge.</figcaption>
     </figure>
   </div>
+</section>
 
-  <div class="results-summary">
-    <article><div class="label">Left Ventricle · Group 1 · n = 5</div><div class="value">0.645 ± 0.199 N</div><p>Mean ± standard deviation of the 5 Hz Butterworth peak compression magnitude. Mean tissue thickness: 7.166 mm.</p></article>
+<!-- SECTION 7: FETAL HEART MODEL -->
+<div class="sec-break">
+  <div class="sec-num">07</div>
+  <div>
+    <div class="sec-label">Section 7</div>
+    <div class="sec-title">Designing the Fetal Heart Model</div>
   </div>
+</div>
+<div class="sec-break-line"></div>
 
-  <p class="results-caveat">These descriptive results represent a limited experimental dataset and are used to characterize the test method and observed puncture response. Additional samples would be required before drawing broader physiological conclusions.</p>
+<section class="case-section">
+  <p class="body">A three-dimensional fetal heart model was developed to support the next iteration of the physical test bed. The model geometry was scaled using reference measurements for the ventricles, atria, valve annuli, foramen ovale, ascending aorta, and cardiac wall thicknesses across the relevant fetal gestational range.</p>
+  <div class="software-callout"><strong>Software used: Blender.</strong> Blender was used to inspect, separate, refine, and scale the cardiac geometry while preserving the internal and external anatomical features required for the test-bed model.</div>
+
+  <div class="model-visual-grid">
+    <figure class="model-exhibit">
+      <a href="assets/pediatric-lab/fetal-heart-blender-model.webp" target="_blank" rel="noopener">
+        <img src="assets/pediatric-lab/fetal-heart-blender-model.webp" alt="Internal and external views of the fetal heart model being designed in Blender." />
+      </a>
+      <figcaption><strong>Fetal heart geometry in Blender.</strong> Internal and external views of the separated cardiac model. Select the image to enlarge.</figcaption>
+    </figure>
+    <figure class="model-exhibit">
+      <a href="assets/pediatric-lab/fetal-heart-reference-dimensions.webp" target="_blank" rel="noopener">
+        <img src="assets/pediatric-lab/fetal-heart-reference-dimensions.webp" alt="Reference fetal cardiac dimensions for ventricular, atrial, valve, aortic, and wall-thickness measurements." />
+      </a>
+      <figcaption><strong>Reference dimensions.</strong> Anatomical measurements used to guide model scaling across the fetal gestational range. Select the table to enlarge.</figcaption>
+    </figure>
+  </div>
 </section>
 
 <footer class="foot-min">
