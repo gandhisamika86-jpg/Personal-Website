@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Research @ Pediatric Device Lab (PI | Dr. Haridas) | Samika Gandhi</title>
+<title>Research @ Pediatric Device Lab (PI: Dr. Haridas) | Samika Gandhi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -175,6 +175,17 @@
     .next-timeline::before { top:12px; bottom:12px; left:7px; right:auto; width:2px; height:auto; }
     .next-step::before { top:24px; left:-22px; transform:none; }
   }
+  /* Skills acquired */
+  .skills-acquired-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:28px; }
+  .skills-panel { border:1px solid var(--rule); background:var(--bg); }
+  .skills-panel-head { padding:18px 20px; border-bottom:1px solid var(--rule); background:var(--bg-2); }
+  .skills-panel-head .eyebrow { font-family:"JetBrains Mono",monospace; font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); }
+  .skills-panel-head h3 { margin:7px 0 0; font-size:22px; }
+  .skills-list { display:grid; grid-template-columns:1fr 1fr; gap:1px; padding:1px; background:var(--rule); }
+  .skill-item { padding:16px 18px; background:var(--bg); color:var(--fg-dim); font-size:14px; line-height:1.5; }
+  @media (max-width:760px) {
+    .skills-acquired-grid, .skills-list { grid-template-columns:1fr; }
+  }
 </style>
 </head>
 <body>
@@ -198,7 +209,7 @@
     <div>▪ CATEGORY<strong>Design</strong></div>
     <div>▪ PI<strong>Dr. Haridas · Texas A&amp;M</strong></div>
   </div>
-  <h1 class="case-title">Research @ Pediatric Device Lab (PI,  Dr. Haridas).</h1>
+  <h1 class="case-title">Research @ Pediatric Device Lab (PI: Dr. Haridas)</h1>
   <div class="case-pitch">
     <div class="k">▪ Overview</div>
     <div class="v">
@@ -496,6 +507,48 @@
       <div class="step-num">Step 03</div>
       <h3>Select the Tissue-Phantom Material</h3>
       <p>Use the refined puncture-force range as a design target to evaluate candidate synthetic materials and select the material that most closely reproduces the mechanical response of fetal cardiac tissue.</p>
+    </article>
+  </div>
+</section>
+
+<!-- SECTION 9: SKILLS ACQUIRED -->
+<div class="sec-break">
+  <div class="sec-num">09</div>
+  <div>
+    <div class="sec-label">Section 9</div>
+    <div class="sec-title">Skills Acquired</div>
+  </div>
+</div>
+<div class="sec-break-line"></div>
+
+<section class="case-section">
+  <p class="body">This project strengthened both the technical skills required to develop a representative biomedical test method and the professional skills needed to move an interdisciplinary research project forward.</p>
+
+  <div class="skills-acquired-grid">
+    <article class="skills-panel">
+      <div class="skills-panel-head"><div class="eyebrow">Technical</div><h3>Engineering and Research Skills</h3></div>
+      <div class="skills-list">
+        <div class="skill-item">Test-method design</div>
+        <div class="skill-item">Anatomical understanding</div>
+        <div class="skill-item">Test-fixture design</div>
+        <div class="skill-item">Signal analysis and filtering</div>
+        <div class="skill-item">Data interpretation</div>
+        <div class="skill-item">Animal-model selection</div>
+      </div>
+    </article>
+
+    <article class="skills-panel">
+      <div class="skills-panel-head"><div class="eyebrow">Professional</div><h3>Team and Project Skills</h3></div>
+      <div class="skills-list">
+        <div class="skill-item">Communication</div>
+        <div class="skill-item">Teamwork</div>
+        <div class="skill-item">Collaboration</div>
+        <div class="skill-item">Problem solving</div>
+        <div class="skill-item">Adaptability and iteration</div>
+        <div class="skill-item">Project planning</div>
+        <div class="skill-item">Cross-functional coordination</div>
+        <div class="skill-item">Technical documentation</div>
+      </div>
     </article>
   </div>
 </section>
