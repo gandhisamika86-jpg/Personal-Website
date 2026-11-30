@@ -148,7 +148,7 @@
   .results-exhibit.table, .results-exhibit.chart { max-width:none; }
   .results-exhibit a, .results-exhibit img { display:block; width:100%; height:auto; }
   .results-exhibit figcaption { padding:12px 16px; border-top:1px solid var(--rule); color:var(--fg-dim); font-size:12.5px; line-height:1.55; background:var(--bg); }
-  .results-summary { display:grid; grid-template-columns:1fr 1fr; gap:1px; max-width:820px; margin:24px auto 0; border:1px solid var(--rule); background:var(--rule); }
+  .results-summary { display:grid; grid-template-columns:1fr; max-width:520px; margin:24px auto 0; border:1px solid var(--rule); background:var(--rule); }
   .results-summary article { padding:20px; background:var(--bg); }
   .results-summary .label { font-family:"JetBrains Mono",monospace; font-size:10px; text-transform:uppercase; letter-spacing:.09em; color:var(--fg-mute); }
   .results-summary .value { margin-top:7px; font-family:"Inter Tight",sans-serif; font-weight:700; font-size:23px; color:var(--fg); }
@@ -398,9 +398,9 @@
   <div class="results-visual-grid">
     <figure class="results-exhibit table">
       <a href="assets/pediatric-lab/rabbit-results-table.webp" target="_blank" rel="noopener">
-        <img src="assets/pediatric-lab/rabbit-results-table.webp" alt="Rabbit-heart puncture results table listing tissue thickness and peak compression magnitudes for Group 1 and Group 2." />
+        <img src="assets/pediatric-lab/rabbit-results-table.webp" alt="Left-ventricle rabbit-heart puncture results table listing tissue thickness and peak compression magnitudes for Group 1." />
       </a>
-      <figcaption><strong>Rabbit-heart puncture results.</strong> Group-level mean and standard deviation are shown beneath the individual runs. Select the table to enlarge.</figcaption>
+      <figcaption><strong>Left-ventricle puncture results.</strong> Group 1 mean and standard deviation are shown beneath the five individual runs. Select the table to enlarge.</figcaption>
     </figure>
   
     <figure class="results-exhibit chart">
@@ -412,8 +412,7 @@
   </div>
 
   <div class="results-summary">
-    <article><div class="label">Group 1 · n = 5</div><div class="value">0.645 ± 0.199 N</div><p>Mean ± standard deviation of the 5 Hz Butterworth peak compression magnitude. Mean tissue thickness: 7.166 mm.</p></article>
-    <article><div class="label">Group 2 · n = 2</div><div class="value">0.742 ± 0.141 N</div><p>Mean ± standard deviation of the 5 Hz Butterworth peak compression magnitude. Mean tissue thickness: 1.970 mm.</p></article>
+    <article><div class="label">Left Ventricle · Group 1 · n = 5</div><div class="value">0.645 ± 0.199 N</div><p>Mean ± standard deviation of the 5 Hz Butterworth peak compression magnitude. Mean tissue thickness: 7.166 mm.</p></article>
   </div>
 
   <p class="results-caveat">These descriptive results represent a limited experimental dataset and are used to characterize the test method and observed puncture response. Additional samples would be required before drawing broader physiological conclusions.</p>
