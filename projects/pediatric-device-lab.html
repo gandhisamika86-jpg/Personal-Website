@@ -129,6 +129,7 @@
   .force-chart-card { margin: 0; border: 1px solid var(--rule); background: #fff; }
   .force-chart-card img { display: block; width: 100%; height: auto; }
   @media (max-width: 760px) {
+    .analysis-learning-grid, .chicken-table-grid { grid-template-columns: 1fr; }
     .pilot-gallery, .lesson-grid, .result-grid, .force-chart-grid, .rabbit-gallery, .study-facts, .results-summary, .results-visual-grid, .model-visual-grid { grid-template-columns: 1fr; }
     .pilot-photo img, .rabbit-photo img { height: auto; }
     .download-card { align-items: flex-start; flex-direction: column; }
@@ -193,6 +194,20 @@
   .aim-card h3 { margin:11px 0 8px; font-size:19px; }
   .aim-card p { margin:0; color:var(--fg-dim); font-size:14px; line-height:1.65; }
   @media (max-width:760px) { .aim-grid { grid-template-columns:1fr; } }
+
+  .chicken-results-intro { max-width: 100%; margin: 0; color: var(--fg-dim); font-size: 16px; line-height: 1.75; }
+  .analysis-learning-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 28px; border: 1px solid var(--rule); background: var(--rule); }
+  .analysis-learning-card { background: var(--bg); padding: 24px; }
+  .analysis-learning-card .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--fg-mute); text-transform: uppercase; letter-spacing: 0.09em; }
+  .analysis-learning-card h3 { margin: 8px 0 10px; font-size: 20px; line-height: 1.2; }
+  .analysis-learning-card p { margin: 0; color: var(--fg-dim); font-size: 14px; line-height: 1.7; }
+  .chicken-table-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
+  .chicken-exhibit { margin: 0; border: 1px solid var(--rule); background: #fff; min-width: 0; }
+  .chicken-exhibit a { display: block; overflow-x: auto; }
+  .chicken-exhibit img { display: block; width: 100%; height: auto; }
+  .chicken-exhibit figcaption { padding: 13px 16px; color: var(--fg-dim); font-size: 12.5px; line-height: 1.55; border-top: 1px solid var(--rule); }
+  .chicken-chart { max-width: 760px; margin: 18px auto 0; }
+
 </style>
 </head>
 <body>
@@ -370,16 +385,7 @@
     <div class="lesson"><strong>Identify the anatomy</strong><span>Learn to distinguish the left ventricle and right atrium so samples are taken from the intended anatomical location.</span></div>
   </div>
 
-  <div class="download-card">
-    <div>
-      <strong>Python Puncture-Force Data Analysis</strong>
-      <span>Open the complete nine-page analysis in a browser tab or save a copy containing the Python workflow, filtered force-displacement plots, run-level results, and grouped statistics.</span>
-    </div>
-    <div class="download-actions">
-      <a class="download-link" href="assets/pediatric-lab/Chiba-Puncture-Data-Analysis.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
-      <a class="download-link secondary" href="assets/pediatric-lab/Chiba-Puncture-Data-Analysis.pdf" download>Download PDF ↓</a>
-    </div>
-  </div>
+  
 </section>
 
 <!-- SECTION 5: ACTUAL STUDY -->
@@ -418,7 +424,7 @@
   <div class="sec-num">06</div>
   <div>
     <div class="sec-label">Section 6</div>
-    <div class="sec-title">Results</div>
+    <div class="sec-title">Rabbit-Heart Results</div>
   </div>
 </div>
 <div class="sec-break-line"></div>
@@ -448,11 +454,60 @@
   </div>
 </section>
 
-<!-- SECTION 7: FETAL HEART MODEL -->
+<!-- SECTION 7: CHICKEN-HEART RESULTS -->
 <div class="sec-break">
   <div class="sec-num">07</div>
   <div>
     <div class="sec-label">Section 7</div>
+    <div class="sec-title">Chicken-Heart Results</div>
+  </div>
+</div>
+<div class="sec-break-line"></div>
+
+<section class="case-section">
+  <p class="chicken-results-intro">The chicken-heart study was designed to establish a repeatable testing and signal-analysis process before working with the more expensive rabbit-heart samples. With only four pilot runs, the numerical values were treated as exploratory process-development data rather than final physiological conclusions. The most significant outcome was learning how to clean the signal without removing meaningful features from the puncture response.</p>
+
+  <div class="analysis-learning-grid">
+    <article class="analysis-learning-card">
+      <div class="eyebrow">Filter Selection</div>
+      <h3>From General Smoothing to a 5 Hz Butterworth Filter</h3>
+      <p>Gaussian smoothing and a 100-point moving average were evaluated first. Because aggressive smoothing could flatten real local peaks, the analysis was expanded to compare low-pass Butterworth filters at 5 Hz and 10 Hz. The 5 Hz cutoff produced a cleaner, more stable trace while preserving the puncture-event shape and peak magnitude. The 10 Hz cutoff retained more high-frequency noise, while cutoffs below 5 Hz risked removing real signal content. The 5 Hz Butterworth filter was therefore selected for the subsequent analysis workflow.</p>
+    </article>
+    <article class="analysis-learning-card">
+      <div class="eyebrow">Curve Interpretation</div>
+      <h3>Reading the Soft-Tissue Puncture Response</h3>
+      <p>Soft-tissue force-displacement curves are nonlinear and multi-peaked, unlike the more predictable elastic and plastic regions commonly interpreted in metal stress-strain curves. The first distinct force peak represents the initial puncture event. Later peaks can reflect the needle crossing additional tissue layers, progressive tearing, tissue sliding or re-engagement, and interaction between the sample and fixture; they should not automatically be interpreted as new primary puncture forces.</p>
+    </article>
+  </div>
+
+  <div class="chicken-table-grid">
+    <figure class="chicken-exhibit">
+      <a href="assets/pediatric-lab/chicken-initial-filter-table.webp" target="_blank" rel="noopener">
+        <img src="assets/pediatric-lab/chicken-initial-filter-table.webp" alt="Chicken-heart pilot results comparing raw, Gaussian-filtered, and 100-point moving-average peak compression magnitudes." />
+      </a>
+      <figcaption><strong>Initial smoothing comparison.</strong> Four pilot runs comparing raw peak values with Gaussian and 100-point moving-average results.</figcaption>
+    </figure>
+    <figure class="chicken-exhibit">
+      <a href="assets/pediatric-lab/chicken-butterworth-comparison.webp" target="_blank" rel="noopener">
+        <img src="assets/pediatric-lab/chicken-butterworth-comparison.webp" alt="Chicken-heart pilot results comparing raw, Gaussian-filtered, 5 Hz Butterworth, and 10 Hz Butterworth peak compression magnitudes." />
+      </a>
+      <figcaption><strong>Butterworth cutoff comparison.</strong> Peak magnitudes remained stable at 5 Hz and 10 Hz, supporting selection of the cleaner 5 Hz signal.</figcaption>
+    </figure>
+  </div>
+
+  <figure class="chicken-exhibit chicken-chart">
+    <a href="assets/pediatric-lab/chicken-force-displacement.webp" target="_blank" rel="noopener">
+      <img src="assets/pediatric-lab/chicken-force-displacement.webp" alt="Chicken-heart force-displacement curve comparing raw load, Gaussian smoothing, and a 100-point moving average for Test Run 4." />
+    </a>
+    <figcaption><strong>Test Run 4 force-displacement response.</strong> The raw trace and initial smoothing methods show the primary puncture event and the smaller features that follow it.</figcaption>
+  </figure>
+</section>
+
+<!-- SECTION 8: FETAL HEART MODEL -->
+<div class="sec-break">
+  <div class="sec-num">08</div>
+  <div>
+    <div class="sec-label">Section 8</div>
     <div class="sec-title">Designing the Fetal Heart Model</div>
   </div>
 </div>
@@ -478,11 +533,11 @@
   </div>
 </section>
 
-<!-- SECTION 8: NEXT STEPS -->
+<!-- SECTION 9: NEXT STEPS -->
 <div class="sec-break">
-  <div class="sec-num">08</div>
+  <div class="sec-num">09</div>
   <div>
-    <div class="sec-label">Section 8</div>
+    <div class="sec-label">Section 9</div>
     <div class="sec-title">Next Steps</div>
   </div>
 </div>
@@ -510,11 +565,11 @@
   </div>
 </section>
 
-<!-- SECTION 9: SKILLS ACQUIRED -->
+<!-- SECTION 10: SKILLS ACQUIRED -->
 <div class="sec-break">
-  <div class="sec-num">09</div>
+  <div class="sec-num">10</div>
   <div>
-    <div class="sec-label">Section 9</div>
+    <div class="sec-label">Section 10</div>
     <div class="sec-title">Skills Acquired</div>
   </div>
 </div>
