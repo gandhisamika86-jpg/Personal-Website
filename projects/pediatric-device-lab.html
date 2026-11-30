@@ -129,7 +129,7 @@
   .force-chart-card { margin: 0; border: 1px solid var(--rule); background: #fff; }
   .force-chart-card img { display: block; width: 100%; height: auto; }
   @media (max-width: 760px) {
-    .pilot-gallery, .lesson-grid, .result-grid, .force-chart-grid, .rabbit-gallery, .study-facts, .results-summary { grid-template-columns: 1fr; }
+    .pilot-gallery, .lesson-grid, .result-grid, .force-chart-grid, .rabbit-gallery, .study-facts, .results-summary, .results-visual-grid { grid-template-columns: 1fr; }
     .pilot-photo img, .rabbit-photo img { height: auto; }
     .download-card { align-items: flex-start; flex-direction: column; }
   }
@@ -143,9 +143,9 @@
   .study-fact { padding:18px 20px; background:var(--bg); }
   .study-fact .k { font-family:"JetBrains Mono",monospace; font-size:10px; text-transform:uppercase; letter-spacing:.09em; color:var(--accent); }
   .study-fact .v { margin-top:7px; color:var(--fg); font-size:14px; line-height:1.55; }
-  .results-exhibit { margin:28px auto 0; border:1px solid var(--rule); background:#fff; }
-  .results-exhibit.table { max-width:980px; }
-  .results-exhibit.chart { max-width:820px; }
+  .results-visual-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; max-width:1080px; margin:28px auto 0; align-items:start; }
+  .results-exhibit { margin:0; border:1px solid var(--rule); background:#fff; min-width:0; }
+  .results-exhibit.table, .results-exhibit.chart { max-width:none; }
   .results-exhibit a, .results-exhibit img { display:block; width:100%; height:auto; }
   .results-exhibit figcaption { padding:12px 16px; border-top:1px solid var(--rule); color:var(--fg-dim); font-size:12.5px; line-height:1.55; background:var(--bg); }
   .results-summary { display:grid; grid-template-columns:1fr 1fr; gap:1px; max-width:820px; margin:24px auto 0; border:1px solid var(--rule); background:var(--rule); }
@@ -393,21 +393,23 @@
 <div class="sec-break-line"></div>
 
 <section class="case-section alt">
-  <p class="body">The results table summarizes tissue thickness and peak compression magnitude calculated from the raw signal, Gaussian-filtered signal, and 5 Hz Butterworth-filtered signal. The consolidated force-displacement chart shows the Butterworth-filtered response from all seven rabbit-heart test runs.</p>
+  <p class="body">The raw force signal contained experimental noise, so multiple smoothing methods were compared during data cleaning. A Gaussian filter was used to suppress local fluctuations, a low-pass Butterworth filter with a 5 Hz cutoff was used to attenuate higher-frequency noise while preserving the overall force-displacement response, and a moving average was used as an additional check on peak stability. The table compares raw, Gaussian-filtered, and 5 Hz Butterworth peak compression magnitudes, while the consolidated chart presents the Butterworth-filtered curves from all seven rabbit-heart test runs.</p>
 
-  <figure class="results-exhibit table">
-    <a href="assets/pediatric-lab/rabbit-results-table.webp" target="_blank" rel="noopener">
-      <img src="assets/pediatric-lab/rabbit-results-table.webp" alt="Rabbit-heart puncture results table listing tissue thickness and peak compression magnitudes for Group 1 and Group 2." />
-    </a>
-    <figcaption><strong>Rabbit-heart puncture results.</strong> Group-level mean and standard deviation are shown beneath the individual runs. Select the table to enlarge.</figcaption>
-  </figure>
-
-  <figure class="results-exhibit chart">
-    <a href="assets/pediatric-lab/rabbit-force-displacement-chart.webp" target="_blank" rel="noopener">
-      <img src="assets/pediatric-lab/rabbit-force-displacement-chart.webp" alt="Consolidated 5 Hz Butterworth-filtered force-displacement curves for seven rabbit-heart puncture tests." />
-    </a>
-    <figcaption><strong>Consolidated force-displacement curves.</strong> Seven rabbit-heart test runs filtered using a 5 Hz Butterworth filter. Select the chart to enlarge.</figcaption>
-  </figure>
+  <div class="results-visual-grid">
+    <figure class="results-exhibit table">
+      <a href="assets/pediatric-lab/rabbit-results-table.webp" target="_blank" rel="noopener">
+        <img src="assets/pediatric-lab/rabbit-results-table.webp" alt="Rabbit-heart puncture results table listing tissue thickness and peak compression magnitudes for Group 1 and Group 2." />
+      </a>
+      <figcaption><strong>Rabbit-heart puncture results.</strong> Group-level mean and standard deviation are shown beneath the individual runs. Select the table to enlarge.</figcaption>
+    </figure>
+  
+    <figure class="results-exhibit chart">
+      <a href="assets/pediatric-lab/rabbit-force-displacement-chart.webp" target="_blank" rel="noopener">
+        <img src="assets/pediatric-lab/rabbit-force-displacement-chart.webp" alt="Consolidated 5 Hz Butterworth-filtered force-displacement curves for seven rabbit-heart puncture tests." />
+      </a>
+      <figcaption><strong>Consolidated force-displacement curves.</strong> Seven rabbit-heart test runs filtered using a 5 Hz Butterworth filter. Select the chart to enlarge.</figcaption>
+    </figure>
+  </div>
 
   <div class="results-summary">
     <article><div class="label">Group 1 · n = 5</div><div class="value">0.645 ± 0.199 N</div><p>Mean ± standard deviation of the 5 Hz Butterworth peak compression magnitude. Mean tissue thickness: 7.166 mm.</p></article>
