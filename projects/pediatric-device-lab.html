@@ -129,11 +129,31 @@
   .force-chart-card { margin: 0; border: 1px solid var(--rule); background: #fff; }
   .force-chart-card img { display: block; width: 100%; height: auto; }
   @media (max-width: 760px) {
-    .pilot-gallery, .lesson-grid, .result-grid, .force-chart-grid { grid-template-columns: 1fr; }
-    .pilot-photo img { height: auto; }
+    .pilot-gallery, .lesson-grid, .result-grid, .force-chart-grid, .rabbit-gallery, .study-facts, .results-summary { grid-template-columns: 1fr; }
+    .pilot-photo img, .rabbit-photo img { height: auto; }
     .download-card { align-items: flex-start; flex-direction: column; }
   }
 
+  /* Rabbit-heart study */
+  .rabbit-gallery { display:grid; grid-template-columns:1fr 1fr; gap:18px; max-width:760px; margin:28px auto 0; }
+  .rabbit-photo { margin:0; border:1px solid var(--rule); background:var(--bg); overflow:hidden; }
+  .rabbit-photo img { display:block; width:100%; height:300px; object-fit:cover; object-position:center; }
+  .rabbit-photo figcaption { padding:13px 16px; border-top:1px solid var(--rule); color:var(--fg-dim); font-size:13px; line-height:1.5; }
+  .study-facts { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:28px; border:1px solid var(--rule); background:var(--rule); }
+  .study-fact { padding:18px 20px; background:var(--bg); }
+  .study-fact .k { font-family:"JetBrains Mono",monospace; font-size:10px; text-transform:uppercase; letter-spacing:.09em; color:var(--accent); }
+  .study-fact .v { margin-top:7px; color:var(--fg); font-size:14px; line-height:1.55; }
+  .results-exhibit { margin:28px auto 0; border:1px solid var(--rule); background:#fff; }
+  .results-exhibit.table { max-width:980px; }
+  .results-exhibit.chart { max-width:820px; }
+  .results-exhibit a, .results-exhibit img { display:block; width:100%; height:auto; }
+  .results-exhibit figcaption { padding:12px 16px; border-top:1px solid var(--rule); color:var(--fg-dim); font-size:12.5px; line-height:1.55; background:var(--bg); }
+  .results-summary { display:grid; grid-template-columns:1fr 1fr; gap:1px; max-width:820px; margin:24px auto 0; border:1px solid var(--rule); background:var(--rule); }
+  .results-summary article { padding:20px; background:var(--bg); }
+  .results-summary .label { font-family:"JetBrains Mono",monospace; font-size:10px; text-transform:uppercase; letter-spacing:.09em; color:var(--fg-mute); }
+  .results-summary .value { margin-top:7px; font-family:"Inter Tight",sans-serif; font-weight:700; font-size:23px; color:var(--fg); }
+  .results-summary p { margin:7px 0 0; color:var(--fg-dim); font-size:13px; line-height:1.55; }
+  .results-caveat { max-width:78ch; margin:22px 0 0; color:var(--fg-dim); font-size:13px; line-height:1.65; }
 </style>
 </head>
 <body>
@@ -329,6 +349,72 @@
       <a class="download-link secondary" href="assets/pediatric-lab/Chiba-Puncture-Data-Analysis.pdf" download>Download PDF ↓</a>
     </div>
   </div>
+</section>
+
+<!-- SECTION 5: ACTUAL STUDY -->
+<div class="sec-break">
+  <div class="sec-num">05</div>
+  <div>
+    <div class="sec-label">Section 5</div>
+    <div class="sec-title">Actual Study Using Rabbit Hearts</div>
+  </div>
+</div>
+<div class="sec-break-line"></div>
+
+<section class="case-section">
+  <p class="body">The purpose of the actual study was to characterize the puncture resistance of heart tissue using a model that more closely represented the intended fetal application. Rabbit hearts were selected because their cardiac anatomy is more similar to the human heart than chicken tissue, while their overall size is comparable to a fetal heart. This allowed the test method developed during the chicken-heart pilot to be applied to a more anatomically and dimensionally relevant model.</p>
+
+  <div class="rabbit-gallery">
+    <figure class="rabbit-photo">
+      <img src="assets/pediatric-lab/rabbit-heart-test-1.webp" alt="Rabbit cardiac tissue secured in the redesigned fixture beneath a Chiba needle during puncture testing." />
+      <figcaption><strong>Mounted tissue sample.</strong> Rabbit cardiac tissue was secured in the redesigned fixture and aligned beneath the Chiba needle.</figcaption>
+    </figure>
+    <figure class="rabbit-photo">
+      <img src="assets/pediatric-lab/rabbit-heart-test-2.webp" alt="Rabbit heart tissue positioned on the fixture while a Chiba needle advances during mechanical testing." />
+      <figcaption><strong>Puncture test.</strong> The needle advanced through the tissue while the mechanical tester recorded load and crosshead displacement.</figcaption>
+    </figure>
+  </div>
+
+  <div class="study-facts">
+    <div class="study-fact"><div class="k">Model Selection</div><div class="v">Rabbit hearts provided a closer anatomical comparison to the human heart.</div></div>
+    <div class="study-fact"><div class="k">Size Relevance</div><div class="v">The overall heart size served as a practical approximation of a fetal heart.</div></div>
+    <div class="study-fact"><div class="k">Measured Output</div><div class="v">Peak compression magnitude was extracted from force-displacement data.</div></div>
+  </div>
+</section>
+
+<!-- SECTION 6: RESULTS -->
+<div class="sec-break">
+  <div class="sec-num">06</div>
+  <div>
+    <div class="sec-label">Section 6</div>
+    <div class="sec-title">Results</div>
+  </div>
+</div>
+<div class="sec-break-line"></div>
+
+<section class="case-section alt">
+  <p class="body">The results table summarizes tissue thickness and peak compression magnitude calculated from the raw signal, Gaussian-filtered signal, and 5 Hz Butterworth-filtered signal. The consolidated force-displacement chart shows the Butterworth-filtered response from all seven rabbit-heart test runs.</p>
+
+  <figure class="results-exhibit table">
+    <a href="assets/pediatric-lab/rabbit-results-table.webp" target="_blank" rel="noopener">
+      <img src="assets/pediatric-lab/rabbit-results-table.webp" alt="Rabbit-heart puncture results table listing tissue thickness and peak compression magnitudes for Group 1 and Group 2." />
+    </a>
+    <figcaption><strong>Rabbit-heart puncture results.</strong> Group-level mean and standard deviation are shown beneath the individual runs. Select the table to enlarge.</figcaption>
+  </figure>
+
+  <figure class="results-exhibit chart">
+    <a href="assets/pediatric-lab/rabbit-force-displacement-chart.webp" target="_blank" rel="noopener">
+      <img src="assets/pediatric-lab/rabbit-force-displacement-chart.webp" alt="Consolidated 5 Hz Butterworth-filtered force-displacement curves for seven rabbit-heart puncture tests." />
+    </a>
+    <figcaption><strong>Consolidated force-displacement curves.</strong> Seven rabbit-heart test runs filtered using a 5 Hz Butterworth filter. Select the chart to enlarge.</figcaption>
+  </figure>
+
+  <div class="results-summary">
+    <article><div class="label">Group 1 · n = 5</div><div class="value">0.645 ± 0.199 N</div><p>Mean ± standard deviation of the 5 Hz Butterworth peak compression magnitude. Mean tissue thickness: 7.166 mm.</p></article>
+    <article><div class="label">Group 2 · n = 2</div><div class="value">0.742 ± 0.141 N</div><p>Mean ± standard deviation of the 5 Hz Butterworth peak compression magnitude. Mean tissue thickness: 1.970 mm.</p></article>
+  </div>
+
+  <p class="results-caveat">These descriptive results represent a limited experimental dataset and are used to characterize the test method and observed puncture response. Additional samples would be required before drawing broader physiological conclusions.</p>
 </section>
 
 <footer class="foot-min">
