@@ -186,6 +186,13 @@
   @media (max-width:760px) {
     .skills-acquired-grid, .skills-list { grid-template-columns:1fr; }
   }
+  /* Research objectives */
+  .aim-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:26px; border:1px solid var(--rule); background:var(--rule); }
+  .aim-card { padding:22px; background:var(--bg); }
+  .aim-card .objective-num { font-family:"JetBrains Mono",monospace; font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); }
+  .aim-card h3 { margin:11px 0 8px; font-size:19px; }
+  .aim-card p { margin:0; color:var(--fg-dim); font-size:14px; line-height:1.65; }
+  @media (max-width:760px) { .aim-grid { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -308,7 +315,25 @@
 <div class="sec-break-line"></div>
 
 <section class="case-section">
-  <p class="body">To understand and characterize the puncture resistance of the left ventricle and right atrium in a fetal heart affected by Hypoplastic Left Heart Syndrome (HLHS).</p>
+  <p class="body">The research objective is to create and validate a mechanically representative fetal cardiac test bed through an integrated workflow spanning anatomical modeling, material characterization, and experimental benchmarking.</p>
+
+  <div class="aim-grid">
+    <article class="aim-card">
+      <div class="objective-num">Objective 01</div>
+      <h3>Develop an Anatomically Representative CAD Model</h3>
+      <p>Create a dimensionally accurate three-dimensional model of the human fetal heart using gestational-age-specific cardiac measurements and clinically relevant internal and external anatomy.</p>
+    </article>
+    <article class="aim-card">
+      <div class="objective-num">Objective 02</div>
+      <h3>Engineer the Tissue-Phantom Material</h3>
+      <p>Translate experimentally measured cardiac puncture resistance into quantitative material-selection criteria and down-select a synthetic test-bed material with the required mechanical response.</p>
+    </article>
+    <article class="aim-card">
+      <div class="objective-num">Objective 03</div>
+      <h3>Validate Mechanical Fidelity</h3>
+      <p>Benchmark the selected tissue-phantom material against representative animal cardiac tissue to determine whether its puncture-force response is sufficiently equivalent for device testing.</p>
+    </article>
+  </div>
 
   <h3 style="margin: 30px 0 0; font-size: 20px; letter-spacing: -0.01em;">Test-Bed Requirements</h3>
   <p class="body" style="margin-top: 10px;">The broader fetal cardiac test bed must support realistic device testing before the catheter is used in a patient.</p>
@@ -343,7 +368,7 @@
   <div class="sec-num">04</div>
   <div>
     <div class="sec-label">Section 4</div>
-    <div class="sec-title">Pilot Study Using Chicken Hearts</div>
+    <div class="sec-title">Test Method Development Using Chicken Hearts</div>
   </div>
 </div>
 <div class="sec-break-line"></div>
@@ -388,7 +413,7 @@
   <div class="sec-num">05</div>
   <div>
     <div class="sec-label">Section 5</div>
-    <div class="sec-title">Actual Study Using Rabbit Hearts</div>
+    <div class="sec-title">Conducting Test on Rabbit Heart</div>
   </div>
 </div>
 <div class="sec-break-line"></div>
