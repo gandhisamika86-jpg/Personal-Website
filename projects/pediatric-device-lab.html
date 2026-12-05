@@ -220,11 +220,17 @@
   .phantom-table td:nth-child(2) { width: 24%; }
   .phantom-table td:nth-child(3) { width: 34%; }
   .force-result { display: flex; flex-direction: row; align-items: center; gap: 10px; }
-  .reject-mark { color: #ff5147; font-size: 20px; font-weight: 800; line-height: 1; }
-  .shape-status { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; }
+  .reject-mark, .shape-status .mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px;
+    font-family: "Inter Tight", sans-serif;
+    font-size: 18px; font-weight: 700; line-height: 1;
+    opacity: .92;
+  }
+  .reject-mark { color: #ff5147; }
+  .shape-status { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
   .shape-status.pass { color: #4fc878; }
   .shape-status.fail { color: #ff5147; }
-  .shape-status .mark { font-size: 20px; line-height: 1; }
   .phantom-note { margin: 14px 0 0; color: var(--fg-mute); font-family: "JetBrains Mono", monospace; font-size: 10.5px; line-height: 1.6; letter-spacing: .035em; }
 
   .phantom-evidence-grid { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:18px; max-width:980px; margin:26px auto 0; align-items:stretch; }
