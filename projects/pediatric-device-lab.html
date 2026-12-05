@@ -84,11 +84,13 @@
   /* Status banner */
   .status-banner {
     display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-    margin-top: 24px; padding: 20px 26px; background: var(--accent); color: var(--accent-ink);
+    margin-top: 24px; padding: 20px 26px;
+    background: var(--bg-2); color: var(--fg);
+    border: 1px solid var(--rule); border-left: 4px solid var(--accent);
   }
-  .status-banner .sb-emoji { font-size: 26px; line-height: 1; }
+  .status-banner .sb-emoji { font-size: 26px; line-height: 1; color: var(--accent); }
   .status-banner .sb-text { font-family: "Inter Tight", sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
-  .status-banner .sb-sub { font-family: "JetBrains Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85; margin-top: 2px; }
+  .status-banner .sb-sub { font-family: "JetBrains Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg-dim); margin-top: 4px; }
 
   .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
   .tag-pill { font-family: "JetBrains Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--fg-dim); border: 1px solid var(--rule); padding: 6px 12px; }
