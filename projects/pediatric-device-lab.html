@@ -208,6 +208,21 @@
   .chicken-exhibit figcaption { padding: 13px 16px; color: var(--fg-dim); font-size: 12.5px; line-height: 1.55; border-top: 1px solid var(--rule); }
   .chicken-chart { max-width: 760px; margin: 18px auto 0; }
 
+  /* Tissue phantom material screening */
+  .phantom-table-wrap { margin-top: 28px; overflow-x: auto; border: 1px solid var(--rule); }
+  .phantom-table { width: 100%; min-width: 760px; border-collapse: collapse; background: var(--bg); }
+  .phantom-table th, .phantom-table td { padding: 17px 20px; text-align: left; vertical-align: middle; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .phantom-table th:last-child, .phantom-table td:last-child { border-right: 0; }
+  .phantom-table tbody tr:last-child td { border-bottom: 0; }
+  .phantom-table th { font-family: "JetBrains Mono", monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .09em; color: var(--fg-mute); background: var(--bg-2); }
+  .phantom-table td { color: var(--fg-dim); font-size: 14px; line-height: 1.5; }
+  .phantom-table td:first-child { color: var(--fg); font-weight: 600; width: 42%; }
+  .phantom-table td:nth-child(2) { width: 24%; }
+  .phantom-table td:nth-child(3) { width: 34%; }
+  .force-result { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .reject-mark { color: #ff5147; font-size: 20px; font-weight: 800; line-height: 1; }
+  .phantom-note { margin: 14px 0 0; color: var(--fg-mute); font-family: "JetBrains Mono", monospace; font-size: 10.5px; line-height: 1.6; letter-spacing: .035em; }
+
 </style>
 </head>
 <body>
@@ -503,11 +518,85 @@
   </div>
 </section>
 
-<!-- SECTION 8: FETAL HEART MODEL -->
+<!-- SECTION 8: TISSUE PHANTOM MATERIAL -->
 <div class="sec-break">
   <div class="sec-num">08</div>
   <div>
     <div class="sec-label">Section 8</div>
+    <div class="sec-title">Identifying Tissue Phantom Material</div>
+  </div>
+</div>
+<div class="sec-break-line"></div>
+
+<section class="case-section alt">
+  <p class="body">Candidate silicone formulations and physical heart models were screened by comparing their puncture force with the rabbit-heart results. The reported values use the 5 Hz Butterworth-filtered peak compression magnitude where available. As an initial screening criterion, materials with puncture forces below 0.4 N or above 0.9 N were rejected. Force-displacement curve shape will be evaluated separately in the next stage.</p>
+
+  <div class="phantom-table-wrap">
+    <table class="phantom-table">
+      <thead>
+        <tr>
+          <th scope="col">Material Name</th>
+          <th scope="col">Puncture Force</th>
+          <th scope="col">Force-Displacement Graph Shape</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Smooth-On silicone</td>
+          <td><div class="force-result"><span>2.090 N</span><span class="reject-mark" aria-label="Rejected: outside screening range">✕</span></div></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Polytek 00 · 0% deadener</td>
+          <td><div class="force-result"><span>1.695 N</span><span class="reject-mark" aria-label="Rejected: outside screening range">✕</span></div></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Polytek 00 · 10% deadener</td>
+          <td><div class="force-result"><span>1.973 N</span><span class="reject-mark" aria-label="Rejected: outside screening range">✕</span></div></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Polytek 00 · 25% deadener</td>
+          <td><div class="force-result"><span>1.129 N</span><span class="reject-mark" aria-label="Rejected: outside screening range">✕</span></div></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Polytek 00 · 40% deadener · 2 mm</td>
+          <td><div class="force-result"><span>0.390 N</span><span class="reject-mark" aria-label="Rejected: outside screening range">✕</span></div></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Polytek 00 · 40% deadener · 7 mm</td>
+          <td><div class="force-result"><span>0.892 N</span></div></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Polytek 00 · 45% deadener · mixed thicknesses</td>
+          <td><div class="force-result"><span>0.512 N</span></div></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Polytek 00 · 50% deadener</td>
+          <td><div class="force-result"><span>0.311 N</span><span class="reject-mark" aria-label="Rejected: outside screening range">✕</span></div></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Digo heart model</td>
+          <td><div class="force-result"><span>4.039 N</span><span class="reject-mark" aria-label="Rejected: outside screening range">✕</span></div></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="phantom-note">Red cross = puncture force &lt; 0.4 N or &gt; 0.9 N. The graph-shape assessment is intentionally pending.</p>
+</section>
+
+<!-- SECTION 9: FETAL HEART MODEL -->
+<div class="sec-break">
+  <div class="sec-num">09</div>
+  <div>
+    <div class="sec-label">Section 9</div>
     <div class="sec-title">Designing the Fetal Heart Model</div>
   </div>
 </div>
@@ -533,11 +622,11 @@
   </div>
 </section>
 
-<!-- SECTION 9: NEXT STEPS -->
+<!-- SECTION 10: NEXT STEPS -->
 <div class="sec-break">
-  <div class="sec-num">09</div>
+  <div class="sec-num">10</div>
   <div>
-    <div class="sec-label">Section 9</div>
+    <div class="sec-label">Section 10</div>
     <div class="sec-title">Next Steps</div>
   </div>
 </div>
@@ -565,11 +654,11 @@
   </div>
 </section>
 
-<!-- SECTION 10: SKILLS ACQUIRED -->
+<!-- SECTION 11: SKILLS ACQUIRED -->
 <div class="sec-break">
-  <div class="sec-num">10</div>
+  <div class="sec-num">11</div>
   <div>
-    <div class="sec-label">Section 10</div>
+    <div class="sec-label">Section 11</div>
     <div class="sec-title">Skills Acquired</div>
   </div>
 </div>
