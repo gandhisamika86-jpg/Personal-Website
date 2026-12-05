@@ -164,8 +164,8 @@
   .software-callout { max-width:none; width:100%; margin:22px 0 0; padding:16px 19px; border-left:4px solid var(--accent); background:rgba(255,74,28,.045); color:var(--fg-dim); font-size:14px; line-height:1.65; }
   .software-callout strong { color:var(--fg); }
   /* Next-steps timeline */
-  .next-timeline { position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:34px; padding-top:30px; }
-  .next-timeline::before { content:""; position:absolute; top:12px; left:16.66%; right:16.66%; height:2px; background:var(--rule); }
+  .next-timeline { position:relative; display:grid; grid-template-columns:repeat(2,1fr); gap:32px; margin-top:34px; padding-top:30px; }
+  .next-timeline::before { content:""; position:absolute; top:12px; left:25%; right:25%; height:2px; background:var(--rule); }
   .next-step { position:relative; padding:22px; border:1px solid var(--rule); background:var(--bg); }
   .next-step::before { content:""; position:absolute; top:-26px; left:50%; transform:translateX(-50%); width:14px; height:14px; border-radius:50%; background:var(--accent); border:4px solid var(--bg); box-shadow:0 0 0 1px var(--accent); z-index:2; }
   .next-step .step-num { font-family:"JetBrains Mono",monospace; font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); }
@@ -220,7 +220,7 @@
   .phantom-table td:nth-child(2) { width: 24%; }
   .phantom-table td:nth-child(3) { width: 34%; }
   .force-result { display: flex; flex-direction: row; align-items: center; gap: 10px; }
-  .reject-mark, .shape-status .mark {
+  .reject-mark, .accept-mark, .shape-status .mark {
     display: inline-flex; align-items: center; justify-content: center;
     width: 18px; height: 18px;
     font-family: "Inter Tight", sans-serif;
@@ -228,6 +228,7 @@
     opacity: .92;
   }
   .reject-mark { color: #ff5147; }
+  .accept-mark { color: #4fc878; }
   .shape-status { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
   .shape-status.pass { color: #4fc878; }
   .shape-status.fail { color: #ff5147; }
@@ -585,12 +586,12 @@
         </tr>
         <tr>
           <td>Polytek 00 · 40% deadener · 7 mm</td>
-          <td><div class="force-result"><span>0.892 N</span></div></td>
+          <td><div class="force-result"><span>0.892 N</span><span class="accept-mark" aria-label="Passed puncture-force screening">✓</span></div></td>
           <td><span class="shape-status pass"><span class="mark" aria-hidden="true">✓</span><span>Matches</span></span></td>
         </tr>
         <tr>
           <td>Polytek 00 · 45% deadener · mixed thicknesses</td>
-          <td><div class="force-result"><span>0.512 N</span></div></td>
+          <td><div class="force-result"><span>0.512 N</span><span class="accept-mark" aria-label="Passed puncture-force screening">✓</span></div></td>
           <td><span class="shape-status fail"><span class="mark" aria-hidden="true">✕</span><span>Does not match</span></span></td>
         </tr>
         <tr>
@@ -660,23 +661,18 @@
 <div class="sec-break-line"></div>
 
 <section class="case-section alt">
-  <p class="body">The next phase will expand the experimental dataset, refine the force analysis, and translate the measured puncture response into material requirements for a representative cardiac tissue phantom.</p>
+  <p class="body">The next phase will characterize the selected material beyond puncture force and integrate it with the fetal-heart geometry to create a complete physical tissue phantom.</p>
 
   <div class="next-timeline" aria-label="Research next steps">
     <article class="next-step">
       <div class="step-num">Step 01</div>
-      <h3>Collect More Left-Ventricle Data</h3>
-      <p>Increase the number of left-ventricle samples because the current peak-force standard deviation of 0.199 N is high relative to the 0.645 N mean. Additional data will help determine whether the spread reflects biological variability or the test method.</p>
+      <h3>Conduct Secondary Material Analysis</h3>
+      <p>Perform additional mechanical analysis on the selected material, including quantifying needle drag after puncture and evaluating how closely the full force-displacement response resembles cardiac tissue.</p>
     </article>
     <article class="next-step">
       <div class="step-num">Step 02</div>
-      <h3>Reanalyze Puncture Force</h3>
-      <p>Apply the established signal-cleaning workflow to the expanded dataset, verify peak-force identification, and compare the force-displacement response across samples and tissue thicknesses.</p>
-    </article>
-    <article class="next-step">
-      <div class="step-num">Step 03</div>
-      <h3>Select the Tissue-Phantom Material</h3>
-      <p>Use the refined puncture-force range as a design target to evaluate candidate synthetic materials and select the material that most closely reproduces the mechanical response of fetal cardiac tissue.</p>
+      <h3>Integrate the CAD Model and Selected Material</h3>
+      <p>Combine the fetal-heart CAD geometry with the selected tissue-phantom material using 3D bioprinting, molding, or another suitable fabrication method.</p>
     </article>
   </div>
 </section>
