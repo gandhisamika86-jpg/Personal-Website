@@ -219,8 +219,12 @@
   .phantom-table td:first-child { color: var(--fg); font-weight: 600; width: 42%; }
   .phantom-table td:nth-child(2) { width: 24%; }
   .phantom-table td:nth-child(3) { width: 34%; }
-  .force-result { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .force-result { display: flex; flex-direction: row; align-items: center; gap: 10px; }
   .reject-mark { color: #ff5147; font-size: 20px; font-weight: 800; line-height: 1; }
+  .shape-status { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; }
+  .shape-status.pass { color: #4fc878; }
+  .shape-status.fail { color: #ff5147; }
+  .shape-status .mark { font-size: 20px; line-height: 1; }
   .phantom-note { margin: 14px 0 0; color: var(--fg-mute); font-family: "JetBrains Mono", monospace; font-size: 10.5px; line-height: 1.6; letter-spacing: .035em; }
 
 </style>
@@ -529,7 +533,7 @@
 <div class="sec-break-line"></div>
 
 <section class="case-section alt">
-  <p class="body">Candidate silicone formulations and physical heart models were screened by comparing their puncture force with the rabbit-heart results. The reported values use the 5 Hz Butterworth-filtered peak compression magnitude where available. As an initial screening criterion, materials with puncture forces below 0.4 N or above 0.9 N were rejected. Force-displacement curve shape will be evaluated separately in the next stage.</p>
+  <p class="body">Candidate silicone formulations and physical heart models were screened by comparing their puncture force with the rabbit-heart results. The reported values use the 5 Hz Butterworth-filtered peak compression magnitude where available. As an initial screening criterion, materials with puncture forces below 0.4 N or above 0.9 N were rejected. The force-displacement trend was also compared with the rabbit-heart response because a suitable tissue phantom should reproduce the overall shape of the rabbit-heart force-displacement curve.</p>
 
   <div class="phantom-table-wrap">
     <table class="phantom-table">
@@ -544,52 +548,52 @@
         <tr>
           <td>Smooth-On silicone</td>
           <td><div class="force-result"><span>2.090 N</span><span class="reject-mark" aria-label="Rejected: outside screening range">✕</span></div></td>
-          <td></td>
+          <td><span class="shape-status pass"><span class="mark" aria-hidden="true">✓</span><span>Matches</span></span></td>
         </tr>
         <tr>
           <td>Polytek 00 · 0% deadener</td>
           <td><div class="force-result"><span>1.695 N</span><span class="reject-mark" aria-label="Rejected: outside screening range">✕</span></div></td>
-          <td></td>
+          <td><span class="shape-status fail"><span class="mark" aria-hidden="true">✕</span><span>Does not match</span></span></td>
         </tr>
         <tr>
           <td>Polytek 00 · 10% deadener</td>
           <td><div class="force-result"><span>1.973 N</span><span class="reject-mark" aria-label="Rejected: outside screening range">✕</span></div></td>
-          <td></td>
+          <td><span class="shape-status pass"><span class="mark" aria-hidden="true">✓</span><span>Matches</span></span></td>
         </tr>
         <tr>
           <td>Polytek 00 · 25% deadener</td>
           <td><div class="force-result"><span>1.129 N</span><span class="reject-mark" aria-label="Rejected: outside screening range">✕</span></div></td>
-          <td></td>
+          <td><span class="shape-status pass"><span class="mark" aria-hidden="true">✓</span><span>Matches</span></span></td>
         </tr>
         <tr>
           <td>Polytek 00 · 40% deadener · 2 mm</td>
           <td><div class="force-result"><span>0.390 N</span><span class="reject-mark" aria-label="Rejected: outside screening range">✕</span></div></td>
-          <td></td>
+          <td><span class="shape-status pass"><span class="mark" aria-hidden="true">✓</span><span>Matches</span></span></td>
         </tr>
         <tr>
           <td>Polytek 00 · 40% deadener · 7 mm</td>
           <td><div class="force-result"><span>0.892 N</span></div></td>
-          <td></td>
+          <td><span class="shape-status pass"><span class="mark" aria-hidden="true">✓</span><span>Matches</span></span></td>
         </tr>
         <tr>
           <td>Polytek 00 · 45% deadener · mixed thicknesses</td>
           <td><div class="force-result"><span>0.512 N</span></div></td>
-          <td></td>
+          <td><span class="shape-status fail"><span class="mark" aria-hidden="true">✕</span><span>Does not match</span></span></td>
         </tr>
         <tr>
           <td>Polytek 00 · 50% deadener</td>
           <td><div class="force-result"><span>0.311 N</span><span class="reject-mark" aria-label="Rejected: outside screening range">✕</span></div></td>
-          <td></td>
+          <td><span class="shape-status pass"><span class="mark" aria-hidden="true">✓</span><span>Matches</span></span></td>
         </tr>
         <tr>
           <td>Digo heart model</td>
           <td><div class="force-result"><span>4.039 N</span><span class="reject-mark" aria-label="Rejected: outside screening range">✕</span></div></td>
-          <td></td>
+          <td><span class="shape-status pass"><span class="mark" aria-hidden="true">✓</span><span>Matches</span></span></td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p class="phantom-note">Red cross = puncture force &lt; 0.4 N or &gt; 0.9 N. The graph-shape assessment is intentionally pending.</p>
+  <p class="phantom-note">Puncture-force cross = value &lt; 0.4 N or &gt; 0.9 N. Graph-shape status indicates whether the force-displacement trend resembles the rabbit-heart response.</p>
 </section>
 
 <!-- SECTION 9: FETAL HEART MODEL -->
